@@ -1,18 +1,15 @@
 ---
-title: "Final Project"
+title: "MLB Pitching Velocity Analysis"
 format: html
+body-classes: project
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>MLB Pitching Velocity Analysis</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body class="project">
-    <h1>content</h1>
-    <script src="script.js"></script>
-  </body>
-</html>
+<!-- <iframe src="assets/report.html" width="100%" height="800px" style="border:none;"></iframe> -->
+```{=html}
+<div class="grid">
+  <img src="assets/plots/FF_velocity_over_time.png" />
+  <img src="assets/plots/CH_velocity_over_time.png" />
+  <img src="assets/plots/SL_velocity_over_time.png" />
+  <img src="assets/plots/CU_velocity_over_time.png" />
+</div>
+```

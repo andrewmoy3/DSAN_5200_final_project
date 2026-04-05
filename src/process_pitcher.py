@@ -36,6 +36,7 @@ for index, row in pitchers_df.iterrows():
     debut_year = int(row["debut_year"])
     retire_year = int(row["retire_year"])
     pitcher_data, total_pitches = process_pitcher(row["pitcher"], row["player_name"], debut_year, retire_year)
+    last_name, first_name = row["player_name"].split(", ")
     if total_pitches > 10000:
-        pitcher_data.to_csv(f"data/processed/{row['player_name'].replace(' ', '_')}.csv", index=False)
+        pitcher_data.to_csv(f"data/pitchers/{last_name}_{first_name}.csv", index=False)
     print(f"Total pitches for {row['player_name']} from {debut_year} to {retire_year}: {total_pitches}")

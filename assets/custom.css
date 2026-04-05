@@ -47,3 +47,26 @@ body.loaded::after {
   transform: translateX(0);
   opacity: 0.2;
 }
+
+/* LAYOUT */
+
+.content {
+  position: fixed;
+  left: 12vw;
+  width: 76vw;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+
+  width: 100%;
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
