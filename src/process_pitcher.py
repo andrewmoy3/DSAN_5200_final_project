@@ -1,0 +1,41 @@
+import pandas as pd
+from pybaseball import playerid_reverse_lookup
+
+def process_pitcher_year(id, year, career_year):
+    raw_data = pd.read_csv(f"data/raw/raw_{year}.csv")
+    raw_pitcher_data = raw_data[raw_data["pitcher"] == id]
+
+    pitcher_data = raw_pitcher_data.groupby("pitch_type").agg(
+        count=("release_speed", "size"),
+        avg_release_speed=("release_speed", "mean")
+    ).reset_index()
+
+    pitcher_data["avg_release_speed"] = pitcher_data["avg_release_speed"].round(2)
+    pitcher_data["year"] = year
+    pitcher_data["career_year"] = career_year
+
+    return pitcher_data, len(raw_pitcher_data)
+
+def process_pitcher(id, name, debut_year, retire_year):
+    print("Processing pitcher", name, "with id", id)
+
+    pitcher_data = pd.DataFrame()
+    total_pitches = 0
+
+    for career_year in range(retire_year - debut_year + 1):
+        season = debut_year + career_year
+        year_data, pitch_count = process_pitcher_year(id, season, career_year + 1)
+        pitcher_data = pd.concat([pitcher_data, year_data], ignore_index=True)
+        total_pitches += pitch_count
+
+    return pitcher_data, total_pitches
+
+pitchers_df = pd.read_csv("data/recent_pitchers.csv")
+
+for index, row in pitchers_df.iterrows():
+    debut_year = int(row["debut_year"])
+    retire_year = int(row["retire_year"])
+    pitcher_data, total_pitches = process_pitcher(row["pitcher"], row["player_name"], debut_year, retire_year)
+    if total_pitches > 10000:
+        pitcher_data.to_csv(f"data/processed/{row['player_name'].replace(' ', '_')}.csv", index=False)
+    print(f"Total pitches for {row['player_name']} from {debut_year} to {retire_year}: {total_pitches}")
