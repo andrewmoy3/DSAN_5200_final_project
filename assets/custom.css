@@ -54,6 +54,9 @@ body.loaded::after {
   position: fixed;
   left: 12vw;
   width: 76vw;
+  height: 80vh;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 
 .grid {
