@@ -2,3 +2,5 @@ project.pdf
 data/
 raw_data/
 test.py
+/.quarto/
+**/*.quarto_ipynb

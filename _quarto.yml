@@ -1,0 +1,26 @@
+project:
+  type: website
+  render:
+    - "*.qmd"
+  resources:
+    - assets/bground.jpg
+    - assets/scripts.js
+
+website:
+  title: "Overview"
+  navbar:
+    left:
+      - text: "Project"
+        href: report.qmd
+    right:
+      - text: "Return Home"
+        href: https://andrewmoy.georgetown.domains/
+
+format:
+  html:
+    theme: lux
+    toc: true
+    css: assets/custom.css
+    include-in-header:
+      - text: |
+          <script src="assets/scripts.js"></script>

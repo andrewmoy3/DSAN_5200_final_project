@@ -1,0 +1,7 @@
+# Visualization of MLB Pitch Velocity Trends
+
+This is the final project for the DSAN 5200 course at Georgetown University for the Spring 2026 semester, taught by Professor James Hickman. The project was completed by Andrew Moy.
+
+
+The full project can be found in the header above, and the code repository can be found [here](https://github.com/andrewmoy3/DSAN_5200_final_project).
+
