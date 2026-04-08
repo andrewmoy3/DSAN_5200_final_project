@@ -16,7 +16,7 @@ def get_all_pitcher_names():
     unique_players = all_data.drop_duplicates(subset=["pitcher"])
 
     print("Total unique pitchers:", len(unique_players))
-    unique_players.to_csv("data/unique_pitchers.csv", index=False)
+    unique_players.to_csv("data/pitchers.csv", index=False)
     return unique_players
 
 def get_pitchers_info(id_list):
@@ -31,9 +31,11 @@ if __name__ == "__main__":
     ids = uniq_players["pitcher"].tolist() # convert to list of ids
     pitchers_info = get_pitchers_info(ids)
     full_df = pd.merge(uniq_players, pitchers_info, left_on="pitcher", right_on="key_mlbam", how="left")
-    full_df = full_df[full_df["debut_year"] >= 2008] # remove where debut_year is < 2008
 
     full_df.sort_values(by="debut_year", inplace=True)
-    full_df.to_csv("data/filtered_pitchers_info.csv", index=False)
+    recent_df = full_df[full_df["debut_year"] >= 2008] # remove where debut_year is < 2008
+    
+    full_df.to_csv("data/full_pitchers.csv", index=False)
+    recent_df.to_csv("data/recent_pitchers.csv", index=False)
 
 

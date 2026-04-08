@@ -20,7 +20,9 @@ format:
   html:
     theme: lux
     toc: true
-    css: assets/custom.css
+    css:
+      - assets/custom.css
+      - assets/bubbles.css
     include-in-header:
       - text: |
           <script src="assets/scripts.js"></script>

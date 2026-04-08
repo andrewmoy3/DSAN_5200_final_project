@@ -1,5 +1,4 @@
 import pandas as pd
-from pybaseball import playerid_reverse_lookup
 
 def process_pitcher_year(id, year, career_year):
     raw_data = pd.read_csv(f"data/raw/raw_{year}.csv")
@@ -24,19 +23,20 @@ def process_pitcher(id, name, debut_year, retire_year):
 
     for career_year in range(retire_year - debut_year + 1):
         season = debut_year + career_year
+        if season < 2008:
+            continue
         year_data, pitch_count = process_pitcher_year(id, season, career_year + 1)
         pitcher_data = pd.concat([pitcher_data, year_data], ignore_index=True)
         total_pitches += pitch_count
 
     return pitcher_data, total_pitches
 
-pitchers_df = pd.read_csv("data/recent_pitchers.csv")
-
+# Finds average speed per year per pitch for all pitchers
+pitchers_df = pd.read_csv("data/full_pitchers.csv")
 for index, row in pitchers_df.iterrows():
     debut_year = int(row["debut_year"])
     retire_year = int(row["retire_year"])
     pitcher_data, total_pitches = process_pitcher(row["pitcher"], row["player_name"], debut_year, retire_year)
     last_name, first_name = row["player_name"].split(", ")
-    if total_pitches > 10000:
-        pitcher_data.to_csv(f"data/pitchers/{last_name}_{first_name}.csv", index=False)
+    pitcher_data.to_csv(f"data/pitchers/{last_name}_{first_name}.csv", index=False)
     print(f"Total pitches for {row['player_name']} from {debut_year} to {retire_year}: {total_pitches}")

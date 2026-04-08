@@ -73,3 +73,23 @@ body.loaded::after {
   max-width: 100%;
   display: block;
 }
+
+/* animate only the main content */
+body.project .content {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 2s ease-out forwards;
+}
+
+/* prevent horizontal shift issues */
+body,
+html {
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
