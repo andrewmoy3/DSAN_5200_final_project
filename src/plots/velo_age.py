@@ -1,59 +1,43 @@
 import os
-import sys
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
 
-folder = "data/raw/"
+num_thrown_times_velo = {}
+num_thrown_by_age = {}
 
-pitch_codes = ["FF", "CU", "CH", "FC", "EP", "FO", "KN", "KC", "SC", "SI", "SL", "FS", "FT", "ST", "SV", "SIFT", "CUKC"] 
-pitch_names = ["4-Seamer", "Curveball", "Changeup", "Cutter", "Eephus", "Forkball", "Knuckleball", "Knuckle-curve", "Screwball", "Sinker", "Slider", "Splitter", "2-Seamer", "Sweeper", "Slurve", "Sinker", "Curveball"]
+pitches = ["FF", "CH", "SL", "CU"]
 
-df = pd.DataFrame(index=pitch_codes)
+for file in os.listdir("data/pitchers/"):
+    df = pd.read_csv(os.path.join("data/pitchers/", file))
+    df = df[df['pitch_type'].isin(pitches)]
+    for index, row in df.iterrows():
+        age = row["age"]
+        pitch = row["pitch_type"]
+        num_thrown = row["count"]
+        weighted_sum = row["count"] * row["avg_release_speed"]
+        if pitch not in num_thrown_by_age:
+            num_thrown_by_age[pitch] = {}
+        if pitch not in num_thrown_times_velo:
+            num_thrown_times_velo[pitch] = {}
 
-def concat_yearly_averages(load=False):
-    file_name = "data/processed/velo_by_age.csv"
-    if load:
-        df = pd.DataFrame(index=pitch_codes)
-        # load every year of raw data
-        for file in os.listdir(folder):
-            year = file.replace("raw_", "").replace(".csv", "")
-            print(f"Loading data from {year}...")
-            pitches = pd.read_csv(os.path.join(folder, file))
-            pitches = pitches[["pitch_type", "release_speed"]].dropna()
-            pitches = pitches[pitches["release_speed"] > 0] 
-            avg = pitches.groupby("pitch_type")["release_speed"].mean().reset_index()
-            avg.set_index("pitch_type", inplace=True)
-            avg.rename(columns={"release_speed": year}, inplace=True)
-            df = df.join(avg, how="outer")
+        num_thrown_by_age[pitch][age] = (
+            num_thrown_by_age[pitch].get(age, 0) + num_thrown
+        )
 
-        sorted_years = sorted(df.columns, key=lambda x: int(x))
-        df = df[sorted_years]
-        df.to_csv(file_name)
-    else:
-        df = pd.read_csv(file_name, index_col=0)
-    return df
+        num_thrown_times_velo[pitch][age] = (
+            num_thrown_times_velo[pitch].get(age, 0) + weighted_sum
+        )
 
+        num_thrown_by_age[pitch][age] = num_thrown_by_age[pitch].get(age, 0) + num_thrown
+        num_thrown_times_velo[pitch][age] = num_thrown_times_velo[pitch].get(age, 0) + weighted_sum
 
-def scatter(df, pitch_code):
-    row = df.loc[pitch_code]
-    plt.figure(figsize=(10, 6))
-    plt.scatter(row.index, row.values, color='blue')
-    plt.title(f"Average Release Speed of {pitch_names[pitch_codes.index(pitch_code)]} Over Time")
-    plt.xlabel("Year")
-    plt.ylabel("Average Release Speed (mph)")
-    plt.xticks(rotation=45)
-    plt.grid()
-    plt.tight_layout()
-    plt.savefig(f"assets/plots/{pitch_code}_velocity_over_time.png")
-    plt.close()
+fig, ax = plt.subplots(figsize=(10, 6))
+for pitch in pitches:
+    avg_velo = {age_key: v / num_thrown_by_age[pitch].get(age_key, 1) for age_key, v in num_thrown_times_velo[pitch].items()}
+    ax.scatter(avg_velo.keys(), avg_velo.values(), label=pitch)
 
-if __name__ == "__main__":
-    # load data if argument exists, otherwise load from csv
-    if len(sys.argv) > 1:
-        df = concat_yearly_averages(load=True)
-    else:
-        df = concat_yearly_averages(load=False)
-
-    plot_codes = ["FF", "CH", "SL", "CU"]
-    for pitch_code in plot_codes:
-        scatter(df, pitch_code)
+ax.set_xlabel("Age")
+ax.set_ylabel("Average Fastball Velocity (mph)")
+ax.legend(pitches)
+ax.set_title("Average Fastball Velocity by Age")
+plt.savefig("assets/plots/velo_by_age.png")

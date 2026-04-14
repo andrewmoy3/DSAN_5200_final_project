@@ -5,6 +5,7 @@ project:
   resources:
     - assets/bground.jpg
     - assets/scripts.js
+    - assets/plots/linked_plot.json
 
 website:
   title: "Overview"
