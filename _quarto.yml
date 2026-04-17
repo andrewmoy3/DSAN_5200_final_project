@@ -6,6 +6,7 @@ project:
     - assets/bground.jpg
     - assets/scripts.js
     - assets/plots/linked_plot.json
+    - assets/plots/velo_against_pitches_thrown.json
 
 website:
   title: "Overview"

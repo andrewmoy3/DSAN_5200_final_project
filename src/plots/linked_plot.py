@@ -1,6 +1,8 @@
 import pandas as pd
 import altair as alt
 import os
+from theme import register_altair_theme, NAVY
+register_altair_theme()
 
 scatter_rows = []
 traj_rows = []
@@ -40,24 +42,24 @@ for file in os.listdir("data/pitchers/"):
 scatter_df = pd.DataFrame(scatter_rows)
 traj_df = pd.DataFrame(traj_rows)
 
-# selection
-select_pitcher = alt.selection_multi(fields=["pitcher"], on="click")
+# selection — named so we can check store length in expressions
+select_pitcher = alt.selection_multi(fields=["pitcher"], on="click", name="pitcher_sel")
 
 # diagonal reference line (x=y), with explicit domain on both axes
-ref_line_df = pd.DataFrame({"x": [88, 98], "y": [88, 98]})
+ref_line_df = pd.DataFrame({"x": [82, 102], "y": [82, 102]})
 ref_line = alt.Chart(ref_line_df).mark_line(color="gray", strokeDash=[4, 4]).encode(
-    x=alt.X("x:Q", scale=alt.Scale(domain=[88, 98])),
-    y=alt.Y("y:Q", scale=alt.Scale(domain=[88, 98])),
+    x=alt.X("x:Q", scale=alt.Scale(domain=[82, 102])),
+    y=alt.Y("y:Q", scale=alt.Scale(domain=[82, 102])),
 )
 
 scatter = alt.Chart(scatter_df).mark_circle(size=60, opacity=0.7).encode(
     x=alt.X("velocity_debut:Q", title="Debut Year Velocity (mph)",
-            scale=alt.Scale(domain=[88, 98])),
+            scale=alt.Scale(domain=[82, 102])),
     y=alt.Y("velocity_retire:Q", title="Retire Year Velocity (mph)",
-            scale=alt.Scale(domain=[88, 98])),
+            scale=alt.Scale(domain=[82, 102])),
     color=alt.condition(
         select_pitcher,
-        alt.Color("career_length:Q", title="Career Length", scale=alt.Scale(scheme="blues")),
+        alt.Color("career_length:Q", title="Career Length", scale=alt.Scale(scheme="blues"), legend=None),
         alt.value("lightgray")
     ),
     tooltip=["pitcher", "velocity_debut", "velocity_retire", "career_length"]
@@ -66,19 +68,31 @@ scatter = alt.Chart(scatter_df).mark_circle(size=60, opacity=0.7).encode(
 ).properties(
     width=450,
     height=450,
-    title="Fastball Velocity: Debut vs. Retirement Year (10+ Year Careers)"
 )
 
-line = alt.Chart(traj_df).mark_line(point=True).encode(
-    x=alt.X("career_year:Q", title="Career Year"),
-    y=alt.Y("velocity:Q", title="Fastball Velocity (mph)"),
-    color="pitcher:N"
+avg_traj_df = traj_df.groupby("career_year")["velocity"].mean().reset_index()
+
+avg_line = alt.Chart(avg_traj_df).mark_line(strokeWidth=3, opacity=0.9).encode(
+    x=alt.X("career_year:Q", title="Career Year", axis=alt.Axis(format='d')),
+    y=alt.Y("velocity:Q", title="Fastball Velocity (mph)", scale=alt.Scale(domain=[80, 102])),
+    color=alt.value(NAVY)
+).transform_filter(
+    "length(data('pitcher_sel_store')) == 0"
+)
+
+ind_lines = alt.Chart(traj_df).mark_line(point=True, opacity=0.7).encode(
+    x=alt.X("career_year:Q", title="Career Year", axis=alt.Axis(format='d')),
+    y=alt.Y("velocity:Q", title="Fastball Velocity (mph)", scale=alt.Scale(domain=[80, 102])),
+    color=alt.Color("pitcher:N", legend=None),
+).transform_filter(
+    "length(data('pitcher_sel_store')) > 0"
 ).transform_filter(
     select_pitcher
-).properties(
+)
+
+line = (avg_line + ind_lines).properties(
     width=450,
     height=450,
-    title="Pitcher Velocity Trajectory"
 )
 
 chart = (ref_line + scatter) | line

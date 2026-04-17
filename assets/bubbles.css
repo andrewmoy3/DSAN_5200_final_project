@@ -1,70 +1,48 @@
-/* ---------- Wrapper to position controls inside SVG ---------- */
 .bubble-container {
-  position: relative;
-  width: fit-content;
+  width: 100%;
   margin: 1rem auto;
 }
 
-/* ---------- SVG ---------- */
 #bubble-chart {
   display: block;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  background: lightgrey;
+  overflow: visible;
 }
 
-/* ---------- Controls INSIDE the plot ---------- */
-.bubble-controls {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 0.4rem;
-  border-radius: 6px;
-  backdrop-filter: blur(4px);
-}
-
-/* Buttons */
-.bubble-controls button {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  background: #f9fafb;
-  cursor: pointer;
-}
-
-.bubble-controls button:hover {
-  background: #e5e7eb;
-}
-
-/* ---------- Sliders inside plot (optional placement) ---------- */
 .bubble-sliders {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 0.4rem;
-  border-radius: 6px;
-  backdrop-filter: blur(4px);
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  background: #1e3a5f;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0 0 8px 8px;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.bubble-sliders label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c8d8ea;
+  white-space: nowrap;
+}
+
+.bubble-sliders .slider-val {
+  color: #ffffff;
+  font-weight: 700;
+  min-width: 2rem;
+  display: inline-block;
 }
 
 .bubble-sliders input[type="range"] {
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-/* ---------- Bubbles ---------- */
-#bubble-chart circle {
-  opacity: 0.85;
-  stroke: #1f2937;
-  stroke-width: 0.5px;
+  width: 140px;
+  accent-color: lightgrey;
+  cursor: pointer;
 }
 
 #bubble-chart circle:hover {
-  opacity: 1;
-  stroke-width: 1.5px;
+  stroke-width: 2px !important;
+  opacity: 1 !important;
 }

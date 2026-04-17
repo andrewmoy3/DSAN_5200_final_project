@@ -2,6 +2,8 @@ import os
 import sys
 import pandas as pd
 import matplotlib.pyplot as plt
+from theme import apply_mpl_theme, COLORS, add_title_bar, int_axis
+apply_mpl_theme()
 
 folder = "data/raw/"
 
@@ -33,17 +35,23 @@ def concat_yearly_averages(load=False):
     return df
 
 
-def scatter(df, pitch_code):
-    row = df.loc[pitch_code]
-    plt.figure(figsize=(10, 6))
-    plt.scatter(row.index, row.values, color='blue')
-    plt.title(f"Average Release Speed of {pitch_names[pitch_codes.index(pitch_code)]} Over Time")
-    plt.xlabel("Year")
-    plt.ylabel("Average Release Speed (mph)")
-    plt.xticks(rotation=45)
-    plt.grid()
-    plt.tight_layout()
-    plt.savefig(f"assets/plots/{pitch_code}_velocity_over_time.png")
+def scatter(df, plot_codes):
+    from theme import add_title_bar, int_axis
+    fig, ax = plt.subplots(figsize=(10, 6))
+    legend_labels = []
+    for pitch_code in plot_codes:
+        row = df.loc[pitch_code]
+        pitch_name = pitch_names[plot_codes.index(pitch_code)]
+        legend_labels.append(pitch_name)
+        ax.scatter([int(y) for y in row.index], row.values, color=COLORS.get(pitch_code, COLORS["accent"]))
+    ax.set_xlabel("Year")
+    ax.set_ylabel("Average Release Speed (mph)")
+    ax.legend(legend_labels)
+    ax.tick_params(axis='x', rotation=45)
+    ax.grid()
+    int_axis(ax, "x")
+    add_title_bar(fig, "Average Release Speed Over Time")
+    plt.savefig(f"assets/plots/pitch_velo_over_time.png")
     plt.close()
 
 if __name__ == "__main__":
@@ -54,5 +62,4 @@ if __name__ == "__main__":
         df = concat_yearly_averages(load=False)
 
     plot_codes = ["FF", "CH", "SL", "CU"]
-    for pitch_code in plot_codes:
-        scatter(df, pitch_code)
+    scatter(df, plot_codes)

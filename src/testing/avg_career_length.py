@@ -8,8 +8,6 @@ for file in os.listdir("data/pitchers/"):
     df = df.drop_duplicates(subset=["year"])
     debut_year = df["year"].min()
     career_length = df["career_year"].max() 
-    if career_length >= 10:
-        continue
     if debut_year not in career_lengths:
         career_lengths[debut_year] = {}
     career_lengths[debut_year][career_length] = career_lengths[debut_year].get(career_length, 0) + 1
@@ -33,12 +31,12 @@ for max_career_length in range(1, max_len + 1):
         # print(f"Career Length <= {max_career_length} Years: {sub_max_career_length}, Percentage: {percent_sub_max:.2f}%")
 grouped = {}
 
-for year, lengths in percentages.items():
+for year, lengths in career_lengths.items():
     grouped[year] = {
         "1-2": lengths.get(1, 0) + lengths.get(2, 0),
         "3-4": sum(lengths.get(i, 0) for i in range(3, 5)),
-        "5-9": sum(lengths.get(i, 0) for i in range(5, 10)),
-        "10+": lengths.get(10, 0)
+        "5-7": sum(lengths.get(i, 0) for i in range(5, 7)),
+        "8+": sum(lengths.get(i, 0) for i in range(8, 15))  
     }
 
 years = sorted(grouped.keys())
@@ -47,13 +45,13 @@ bottom = [0] * len(years)
 colors = {
     "1-2": "#d73027",   # red (short careers)
     "3-4": "#fc8d59",
-    "5-9": "#91bfdb",
-    "10+": "#4575b4"    # blue (long careers)
+    "5-7": "#91bfdb",
+    "8+": "#4575b4"    # blue (long careers)
 }
 
 plt.figure(figsize=(12, 7))
 
-for key in ["1-2", "3-4", "5-9", "10+"]:
+for key in ["1-2", "3-4", "5-7", "8+"]:
     values = [grouped[year][key] for year in years]
     plt.bar(years, values, bottom=bottom, label=key, color=colors[key])
     bottom = [bottom[i] + values[i] for i in range(len(values))]
@@ -63,7 +61,7 @@ plt.ylabel("Percentage of Pitchers")
 plt.title("How Long Do Pitchers Last?")
 plt.legend(title="Career Length")
 plt.grid(axis='y')
-plt.show()
+plt.savefig("assets/plots/career_length.png")
 # ### X AXIS: DEBUT YEAR
 # ### Y AXIS: PERCENTAGE OF PITCHERS WITH CAREER LENGTH <= X YEARS
 # plt.figure(figsize=(10, 6))

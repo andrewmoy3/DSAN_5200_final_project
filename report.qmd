@@ -1,72 +1,71 @@
 ---
-title: "The Velocity Era: The impact of pitching velocity on MLB career length"
+title: "The Velocity Era: A New Age in Major League Baseball"
 format: 
   html:
     toc: false
     include-in-header: 
-      - text: | 
+      - text: |
           <script src="https://d3js.org/d3.v7.min.js"></script>
           <script src="assets/bubbles.js"></script>
           <script src="assets/data/bubbles.json"></script>
+          <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+          <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+          <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 body-classes: project 
 ---
 
 <!-- <iframe src="assets/report.html" width="100%" height="800px" style="border:none;"></iframe> -->
+ 
 
-Anyone familiar with the game of baseball in the 21st century knows that pitching velocity is everywhere. Every MLB stadium has a huge corner of the 'jumbotron' dedicated to telling the fans how fast the last pitch was. On TV, the tiny scoreboard that hides in the corner of the screen can still afford to spare valuable space to show velocity -- sometimes even with a flame animation for a pitch over 100 miles per hour. Go to any high school or college baseball game (with a good enough pitcher), and there will be tens of scouts sitting behind home plate, orchestrating the flow of the game through the rhythmic lifting and lowering of their radar gun with every pitch. 
+Anyone familiar with the game of baseball in the 21st century knows that pitching velocity is everywhere. Every MLB stadium has a huge corner of the 'jumbotron' dedicated to displaying pitch speed for the fans. On TV, the tiny scoreboard that hides in the corner of the screen can still afford to spare valuable space to show velocity -- sometimes even with a flame animation for a pitch over 100 miles per hour. Go to any high school or college baseball game (with a good enough pitcher), and there will be tens of scouts sitting behind home plate, orchestrating the flow of the game through the rhythmic lifting and lowering of their radar gun with every pitch. But what is with the obsession over pitching velocity, and why do MLB teams drool over it? Many fans may simply state "because it's harder to hit fast pitching". And (spoiler alert) those fans would be right, but there is a lot more to the story.
 
-But what is with the obsession over pitching velocity, and why do MLB teams drool over it? Many fans may simply state "because it's harder to hit fast pitching". And (spoiler alert) they are right.
-
-<!-- ## Moneyball
-
-While pitching velocity has always been a coveted commodity, in the last 20 years its importance has reached new levels, and then some. This drastic shift can largely by explained by the 2003 book 'Moneyball' by Michael Lewis. 'Moneyball' follows the 2002 Oakland Athletics and its general manager, Billy Beane (who is graciously protracted by Brad Pitt in the story's much more famous 2012 movie adaptation), who, despite internal skepticism from his coaches and scouts, abandoned traditional player evaluation methods centered on physical tools in favor of a novel strategy -- data analytics. In brief, he recognized that some baseball statistics (namely, on base percentage) were undervalued relative to the contracts teams were giving their players, and by signing players with these undervalued metrics, was able to field a strong team while saving a lot of money. He was rewarded with 103 regular season wins (a lot) and a MLB record 20 game win streak (although some baseball fans may attribute the A's success to their incredible amount of talent irrespective of 'moneyball'). 
-
-The 'moneyball' mentality has since taken over today's game -- teams rely heavily on data analytics to guide roster construction and in-game decision making, a concept known as 'Sabermetrics'. Sabermetrics can get quite complicated, but for pitchers, it truly is quite simple -- unequivocally, the most important thing a pitcher can do is throw hard.  -->
 
 ## Why is pitching velocity so important?
 
-Pitching velocity has always been a coveted commodity, but its importance has skyrocked over the last 20 years. The concept of 'Moneyball', introduced by Billy Beane and the Oakland Athletics in 2002, initiated a league wide shift in which teams abandoned traditional scouting tactics in favor of data analytics, known in the baseball world as 'Sabermetrics'[^1]. Sabermetrics revealed the importance of ball release speed (aka pitching velocity) on pitching performance -- it leads to higher strikeout rates[^2], higher swing and miss rates, and lower wOBA[^3]. It is highly predictive of future ERA and SIERA[^4]. And teams began shelling out more money to players who could light up the gun. Scouts used to  This major shift in philosophy, in conjunction with improvements in training technology, nutrition, and biomechanics, has led to pitchers throwing harder and harder.
+Pitching velocity has always been a coveted commodity, but it has become increasingly important in the past few decades. The concept of 'Moneyball', introduced by Billy Beane and the Oakland Athletics in 2002, initiated a league wide shift in which teams abandoned traditional scouting tactics in favor of data analytics, known in the baseball world as 'Sabermetrics'[^1]. Sabermetrics revealed the importance of ball release speed (aka pitching velocity) on performance -- it leads to higher strikeout rates[^2], higher swing and miss rates, and lower wOBA[^3]. It is highly predictive of future ERA and SIERA[^4]. And teams began abandoning traditional pitcher scouting tactics (command, stuff, projectability, mentality, body type, etc.) in favor of players who could light up the gun. 
 
 ```{=html}
-  <div class="grid">
-    <img src="assets/plots/FF_velocity_over_time.png" />
-    <img src="assets/plots/CH_velocity_over_time.png" />
-    <img src="assets/plots/SL_velocity_over_time.png" />
-    <img src="assets/plots/CU_velocity_over_time.png" />
-  </div>
+<img src="assets/plots/pitch_velo_over_time.png" />
   <script id="data-json" type="application/json">
     {{ data_json | tojson }}
   </script>
-
-  <div>
-    <button onclick="updatePitch('FF')">Four Seam Fastball</button>
-    <button onclick="updatePitch('CH')">Changeup</button>
-    <button onclick="updatePitch('SL')">Slider</button>
-    <button onclick="updatePitch('CU')">Curveball</button>
-  </div>
-  <input type="range" id="year-slider" min="2008" max="2025" step="1" value="2025">
-  <span id="year-label">2025</span> 
-  <input type="range" id="velocity-slider" min="70" max="100" step="1" value="90">
-  <span id="velo-label">90</span>
-  <svg id="bubble-chart"></svg>
 ```
 
-Scouts used to use words like 'projectable frame' or 'easy velocity' to describe pitchers. The concept was that you couldn't teach a pitcher command, but you could add velocity. Nowadays, it's the exact opposite -- scouts will take flyers on kids throwing 100mph but can't touch the strike zone. What is the reason for this change? 
-
-However, despite the risk, the emphasis on pitching velocity keeps increasing and increasing over time   
-
-
-But what makes it so magical is a blessing -- and a curse
 
 ```{=html}
-  <div class="grid">
-    <img src="assets/plots/velocity_age.png" />
-    <img src="assets/plots/velocity_career_year.png" />
+<div class="bubble-container">
+  <svg id="bubble-chart"></svg>
+  <div class="bubble-sliders">
+    <label>Year: <span class="slider-val" id="year-label">2025</span>
+      <input type="range" id="year-slider" min="2008" max="2025" step="1" value="2025">
+    </label>
+    <label>Min Velo: <span class="slider-val" id="velo-label">90</span> mph
+      <input type="range" id="velocity-slider" min="70" max="100" step="1" value="90">
+    </label>
   </div>
+</div>
 ```
-# Velocity against age, career year
 
-We know that velocity decreases as you get older, and even as you stay in the big leagues longer.
+## The Injury Epidemic
+
+While throwing hard may seem like an panacea for pitching success, the human body was simply not designed to throw a baseball, especially at high velocities. Throwing creates stress on the elbow through both overuse (throwing a lot of innings) and high velocity. Over the past 20 years, velocities have increased for everybody, and rates of elbow injury have followed suit[^5]. 
+
+This injury epidemic has fundamentally changed the way MLB clubs manage their pitching staffs -- starting pitchers throw fewer innings to avoid overuse, and more high velocity relievers are used in short one inning bursts. 
+
+<!-- Sabermetrics says that pitchers with exceptional velocity can still succeed with weaknesses in other areas, and as professional teams began prioritizing anyone with velo, youth, high school, and college pitchers began to adjust. They knew that to make it to the next level, they had to reach a certain baseline velocity, and shifted their training to reach it. This change in philosophy, in conjunction with improvements and accessibility in training technology, nutrition, and biomechanics, led to pitchers of all levels throwing harder -- which, in turn, raised the baseline level of velocity again, in a positive feedback loop. All of a sudden, everyone everywhere was throwing harder.  -->
+
+```{=html}
+<div class="grid">
+    <img src="assets/plots/num_pitchers_by_year.png" />
+    <img src="assets/plots/num_pitchers_debut_by_year.png" />
+</div> 
+```
+
+As a result, MLB teams use more pitchers than ever to help "absorb" the stresses of high velocity pitching. Besides the COVID-19 shortened season in 2020 (and the subsequent rebound in 2021) there is a clear upward trend in the number of pitchers debuting and pitching every year. 
+
+## Career Trajectory
+
+While average velocity has increased over time, this is not the case for individual pitchers. Pitchers are constrained by their biological limits, which unfortunately diminish over time. It is interesting, however, that despite the increasing importance of velocity and diminishing velocity of pitchers with age, the average career length over time has remained fairly constant -- there are simply *more* pitchers, not a higher turnover rate.
 
 ```{=html}
 <div class="grid">
@@ -75,41 +74,65 @@ We know that velocity decreases as you get older, and even as you stay in the bi
 </div> 
 ```
 
-Because of this emphasis on velocity, pitchers are throwing harder 
-
-
-
-# Exceptions Exist
-
-
-# Sidenote -- injury
-“Many pitchers don’t last long enough to lose velocity”
-
+ 
 ```{=html}
-<div class="grid">
-    <img src="assets/plots/num_pitchers_by_year.png" />
-    <img src="assets/plots/percent_pitchers_retired.png" />
-</div> 
+    <img src="assets/plots/career_length.png" />
 ```
-```{=html}
-<div id="vis"></div>
-<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+What averages do not show us, however, is that maintaining (or even gaining) velocity *is* possible. The figure below proves this -- while most pitchers lie under the dotted line (losing velocity with age), there are a significant number of pitchers who manage to stay above it.
 
-<script>
-vegaEmbed('#vis', 'assets/plots/linked_plot.json');
-</script>
-```
 
-# Notes
-3. Static - Maddux, Jamie Moyer, Kyle Hendricks (low velo), CC Sabathia, Kershaw (lost velo), Degrom (gained velo), Paul Skenes (always had velo)
-4. Interactive -
+<div class="vega-container">
+  <div class="vega-header">Fastball Velocity: Debut vs. Retirement Year (10+ Year Careers)</div>
+  <div id="vis"></div>
+</div>
 
-5. Linked View - Select a pitcher, bar gra ph of their velocity trends over their career
+## The Future of Velocity
 
+The last two decades have changed the game of baseball, completely restructuring how teams evaluate and use their pitchers. Increased velocity has led to improved performance, more volume of pitchers, and higher injury rates, and it seems that we are fully entrenched in the 'velocity era'. But perhaps the game has not yet fully transitioned to this new age -- baseball has been characterized by elite backend reliever velocity, not starter velocity. The game has adjusted by using more elite velocity relievers, but the transition is not yet complete.
+
+<div class="vega-container">
+  <div class="vega-header">Fastball Velocity vs. Pitches Thrown</div>
+  <div id="velo-pitches-vis"></div>
+  <div class="bubble-sliders">
+    <label>Year: <span class="slider-val" id="vp-year-label">2015</span>
+      <input type="range" id="vp-year-slider" min="2008" max="2025" step="1" value="2015">
+    </label>
+  </div>
+</div>
+
+In just the past few years alone, hard throwing starting pitchers like Hunter Greene, Tarik Skubal, Paul Skenes, Shohei Ohtani, Bubba Chandler, Jack Leiter have emerged as high volume AND high velocity pitchers. What happens will happen as throwing volume and pitching velocity continue to rise in tandem? Will Tommy John surgery continue to run rampant, or will we learn how to be more durable? Will we see a reversion back to a league that values longevity more than ability? Will the current cohort of young starters be able to maintain their velocity throughout their career? 
+
+The velocity era is here, but it isn't done.
 
 [^1]: https://thesportjournal.org/article/an-examination-of-the-moneyball-theory-a-baseball-statistical-analysis/
 [^2]: https://sabr.org/journal/article/plummeting-batting-averages-are-due-to-far-more-than-infield-shifting-part-two-strikeouts/
 [^3]: https://blogs.fangraphs.com/dont-blame-hitters-for-all-the-strikeouts/
 [^4]: https://tht.fangraphs.com/you-shall-know-our-velocity/
+[^5]: https://bleacherreport.com/articles/10147656-mlb-study-links-higher-velocity-maximum-effort-to-increase-in-arm-injuries
+<!-- [^5]: https://www.nytimes.com/athletic/6191266/2025/03/17/mlb-pitchers-injuries-usage-baseball/ -->
+<!-- [^6]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4737976/#:~:text=study%20design%20variables.-,Conclusion,mph%20harder%20than%20matched%20controls. -->
+
+```{=html}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    vegaEmbed('#vis', 'assets/plots/linked_plot.json');
+    vegaEmbed('#velo-pitches-vis', 'assets/plots/velo_against_pitches_thrown.json').then(function(result) {
+      var view = result.view;
+      var slider = document.getElementById('vp-year-slider');
+      var label  = document.getElementById('vp-year-label');
+      slider.addEventListener('input', function() {
+        label.textContent = slider.value;
+        view.signal('year_select', +slider.value).run();
+      });
+    });
+  });
+</script>
+```
+
+
+<!-- ## Moneyball
+
+While pitching velocity has always been a coveted commodity, in the last 20 years its importance has reached new levels, and then some. This drastic shift can largely by explained by the 2003 book 'Moneyball' by Michael Lewis. 'Moneyball' follows the 2002 Oakland Athletics and its general manager, Billy Beane (who is graciously protracted by Brad Pitt in the story's much more famous 2012 movie adaptation), who, despite internal skepticism from his coaches and scouts, abandoned traditional player evaluation methods centered on physical tools in favor of a novel strategy -- data analytics. In brief, he recognized that some baseball statistics (namely, on base percentage) were undervalued relative to the contracts teams were giving their players, and by signing players with these undervalued metrics, was able to field a strong team while saving a lot of money. He was rewarded with 103 regular season wins (a lot) and a MLB record 20 game win streak (although some baseball fans may attribute the A's success to their incredible amount of talent irrespective of 'moneyball'). 
+
+The 'moneyball' mentality has since taken over today's game -- teams rely heavily on data analytics to guide roster construction and in-game decision making, a concept known as 'Sabermetrics'. Sabermetrics can get quite complicated, but for pitchers, it truly is quite simple -- unequivocally, the most important thing a pitcher can do is throw hard.  -->
+

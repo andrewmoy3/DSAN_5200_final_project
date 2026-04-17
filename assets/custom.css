@@ -1,9 +1,23 @@
-/* Page background */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --bg: lightgrey;
+  --fg: #1a1a1a;
+  --navy: #1e3a5f;
+  --grid: #8a9ab0;
+  --color-FF: #1e3a5f;
+  --color-CH: #4a9eca;
+  --color-SL: #2c6fad;
+  --color-CU: #7db5d8;
+  --color-accent: #1e3a5f;
+}
+
 body,
 .quarto-container,
 .card,
 .content {
-  background-color: darkgrey;
+  background-color: lightgrey;
+  font-family: 'Nunito Sans', sans-serif;
 }
 
 body {
@@ -41,7 +55,6 @@ body::after {
   transform: translateX(100%);
 }
 
-/* Trigger animation AFTER load */
 body.loaded::before,
 body.loaded::after {
   transform: translateX(0);
@@ -50,12 +63,25 @@ body.loaded::after {
 
 /* LAYOUT */
 
+/* center img in .level2 */
+.level2 img, svg, canvas{ 
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.level2 svg {
+  width: 100%;
+  height: auto;
+}
+
 .content {
   position: fixed;
   left: 12vw;
   width: 76vw;
   height: 80vh;
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
 }
 
@@ -63,7 +89,6 @@ body.loaded::after {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-
   width: 100%;
 }
 
@@ -74,6 +99,26 @@ body.loaded::after {
   display: block;
 }
 
+#vis, #velo-pitches-vis {
+  display: block;
+  margin: 0 auto;
+}
+
+.vega-container {
+  width: fit-content;
+  margin: 1rem auto;
+}
+
+.vega-header {
+  background: #1e3a5f;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 8px 12px;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
 /* animate only the main content */
 body.project .content {
   opacity: 0;
@@ -81,7 +126,6 @@ body.project .content {
   animation: fadeUp 2s ease-out forwards;
 }
 
-/* prevent horizontal shift issues */
 body,
 html {
   overflow-x: hidden;
@@ -92,4 +136,29 @@ html {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Footnotes section */
+.footnotes,
+section.footnotes,
+.footnote-back,
+.footnotes ol,
+.footnotes li,
+.footnotes p {
+  background-color: lightgrey;
+  color: #1a1a1a;
+}
+
+.footnotes {
+  border-top: 1px solid #8a9ab0;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+}
+
+#quarto-appendix.default {
+  background-color: lightgrey !important;
+   
+  border: none !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
 }

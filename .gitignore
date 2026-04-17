@@ -1,8 +1,13 @@
 project.pdf
 data/
 raw_data/
-test.py
 /.quarto/
 **/*.quarto_ipynb
+.codex
+velocity_movers.txt
 
 _site/
+
+
+test.py
+rebuild_plots.sh
