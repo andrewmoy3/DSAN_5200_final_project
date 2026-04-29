@@ -1,7 +1,6 @@
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-import altair as alt
 
 BG    = "lightgrey"
 FG    = "#1a1a1a"
@@ -31,6 +30,8 @@ def apply_mpl_theme():
         "grid.alpha":        0.6,
         "savefig.facecolor": BG,
         "savefig.edgecolor": BG,
+        "savefig.dpi":       300,
+        "figure.dpi":        150,
         "font.family":       "sans-serif",
         "font.size":         11,
         "axes.titlesize":    13,
@@ -61,6 +62,7 @@ def int_axis(ax, axis="x"):
 
 
 def register_altair_theme():
+    import altair as alt
     def _theme():
         return {
             "config": {

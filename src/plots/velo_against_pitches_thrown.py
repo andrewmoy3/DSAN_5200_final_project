@@ -29,6 +29,8 @@ for file in os.listdir('data/pitchers'):
             'avg_ff_velo': avg_velo,
         })
 
+max_pitches = max(r['total_pitches'] for r in rows)
+
 spec = {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "width": 550,
@@ -58,7 +60,10 @@ spec = {
         },
     ],
     "data": {"values": rows},
-    "transform": [{"filter": "datum.year == year_select"}],
+    "transform": [
+        {"filter": "datum.year == year_select"},
+        {"calculate": "split(datum.pitcher, '_')[1] + ' ' + split(datum.pitcher, '_')[0]", "as": "pitcher_name"},
+    ],
     "mark": {"type": "circle", "size": 60, "opacity": 0.7},
     "encoding": {
         "x": {
@@ -71,16 +76,18 @@ spec = {
             "field": "total_pitches",
             "type": "quantitative",
             "title": "Total Pitches Thrown",
+            "scale": {"domain": [0, max_pitches]},
+            "axis": {"titlePadding": 15},
         },
         "color": {
             "condition": {"param": "pitcher_select", "empty": False, "value": "#1e3a5f"},
             "value": "#7db5d8",
         },
         "tooltip": [
-            {"field": "pitcher", "type": "nominal"},
-            {"field": "year", "type": "ordinal"},
-            {"field": "total_pitches", "type": "quantitative"},
-            {"field": "avg_ff_velo", "type": "quantitative"},
+            {"field": "pitcher_name", "type": "nominal", "title": "Pitcher"},
+            {"field": "year", "type": "ordinal", "title": "Year"},
+            {"field": "total_pitches", "type": "quantitative", "title": "Total Pitches"},
+            {"field": "avg_ff_velo", "type": "quantitative", "title": "Avg FB Velo (mph)", "format": ".1f"},
         ],
     },
 }

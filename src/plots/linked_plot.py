@@ -52,7 +52,9 @@ ref_line = alt.Chart(ref_line_df).mark_line(color="gray", strokeDash=[4, 4]).enc
     y=alt.Y("y:Q", scale=alt.Scale(domain=[82, 102])),
 )
 
-scatter = alt.Chart(scatter_df).mark_circle(size=60, opacity=0.7).encode(
+scatter = alt.Chart(scatter_df).transform_calculate(
+    pitcher_name="split(datum.pitcher, '_')[1] + ' ' + split(datum.pitcher, '_')[0]"
+).mark_circle(size=60, opacity=0.7).encode(
     x=alt.X("velocity_debut:Q", title="Debut Year Velocity (mph)",
             scale=alt.Scale(domain=[82, 102])),
     y=alt.Y("velocity_retire:Q", title="Retire Year Velocity (mph)",
@@ -62,7 +64,12 @@ scatter = alt.Chart(scatter_df).mark_circle(size=60, opacity=0.7).encode(
         alt.Color("career_length:Q", title="Career Length", scale=alt.Scale(scheme="blues"), legend=None),
         alt.value("lightgray")
     ),
-    tooltip=["pitcher", "velocity_debut", "velocity_retire", "career_length"]
+    tooltip=[
+        alt.Tooltip("pitcher_name:N", title="Pitcher"),
+        alt.Tooltip("velocity_debut:Q", title="Debut Velocity (mph)", format=".1f"),
+        alt.Tooltip("velocity_retire:Q", title="Retire Velocity (mph)", format=".1f"),
+        alt.Tooltip("career_length:Q", title="Career Length (yrs)"),
+    ]
 ).add_selection(
     select_pitcher
 ).properties(

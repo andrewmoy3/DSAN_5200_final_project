@@ -15,7 +15,6 @@ body-classes: project
 ---
 
 <!-- <iframe src="assets/report.html" width="100%" height="800px" style="border:none;"></iframe> -->
- 
 
 Anyone familiar with the game of baseball in the 21st century knows that pitching velocity is everywhere. Every MLB stadium has a huge corner of the 'jumbotron' dedicated to displaying pitch speed for the fans. On TV, the tiny scoreboard that hides in the corner of the screen can still afford to spare valuable space to show velocity -- sometimes even with a flame animation for a pitch over 100 miles per hour. Go to any high school or college baseball game (with a good enough pitcher), and there will be tens of scouts sitting behind home plate, orchestrating the flow of the game through the rhythmic lifting and lowering of their radar gun with every pitch. But what is with the obsession over pitching velocity, and why do MLB teams drool over it? Many fans may simply state "because it's harder to hit fast pitching". And (spoiler alert) those fans would be right, but there is a lot more to the story.
 
@@ -48,7 +47,7 @@ Pitching velocity has always been a coveted commodity, but it has become increas
 
 ## The Injury Epidemic
 
-While throwing hard may seem like an panacea for pitching success, the human body was simply not designed to throw a baseball, especially at high velocities. Throwing creates stress on the elbow through both overuse (throwing a lot of innings) and high velocity. Over the past 20 years, velocities have increased for everybody, and rates of elbow injury have followed suit[^5]. 
+However, while throwing hard may seem like an panacea for pitching success, the human body was simply not designed to throw a baseball, especially at high velocities. Throwing creates stress on the elbow through both overuse (throwing a lot of innings) and high velocity. Over the past 20 years, velocities have increased for everybody, and rates of elbow injury have followed suit[^5]. 
 
 This injury epidemic has fundamentally changed the way MLB clubs manage their pitching staffs -- starting pitchers throw fewer innings to avoid overuse, and more high velocity relievers are used in short one inning bursts. 
 
@@ -76,7 +75,10 @@ While average velocity has increased over time, this is not the case for individ
 
  
 ```{=html}
-    <img src="assets/plots/career_length.png" />
+<div class="grid">
+    <img src="assets/plots/career_length_comparison.png" />
+    <img src="assets/plots/weighted_change.png" />
+</div>
 ```
 What averages do not show us, however, is that maintaining (or even gaining) velocity *is* possible. The figure below proves this -- while most pitchers lie under the dotted line (losing velocity with age), there are a significant number of pitchers who manage to stay above it.
 
@@ -88,8 +90,9 @@ What averages do not show us, however, is that maintaining (or even gaining) vel
 
 ## The Future of Velocity
 
-The last two decades have changed the game of baseball, completely restructuring how teams evaluate and use their pitchers. Increased velocity has led to improved performance, more volume of pitchers, and higher injury rates, and it seems that we are fully entrenched in the 'velocity era'. But perhaps the game has not yet fully transitioned to this new age -- baseball has been characterized by elite backend reliever velocity, not starter velocity. The game has adjusted by using more elite velocity relievers, but the transition is not yet complete.
+The last two decades have changed the game of baseball, completely restructuring how teams evaluate and use their pitchers, and many would say that we are fully entrenched in the 'velocity era'. Injuries are up, bullpens are bigger, and elite velocity is a requirement to pitch in the MLB. But the transition isn't over -- for years, the game has been characterized by hard throwing relievers throwing in short bursts. Now, that same velocity is arriving in the starting rotation.
 
+```{=html}
 <div class="vega-container">
   <div class="vega-header">Fastball Velocity vs. Pitches Thrown</div>
   <div id="velo-pitches-vis"></div>
@@ -99,12 +102,34 @@ The last two decades have changed the game of baseball, completely restructuring
     </label>
   </div>
 </div>
+```
+In just the past few years, starting pitchers like Hunter Greene, Tarik Skubal, Paul Skenes, Shohei Ohtani, Bubba Chandler, and Jack Leiter have made their debuts -- these pitchers aren't just throwing hard, they're pitching deep into games, absorbing more force into their arms than ever before. As throwing volume and pitching velocity rise in tandem, the MLB enters into uncharted territory. Will Tommy John surgery continue to run rampant, or will we learn how to be more durable? Will teams begin to value longevity more than ability? Is the current cohort of young starters capable of sustaining themselves into their 30s? And when, if ever, will we reach the limits of human biology?
 
-In just the past few years alone, hard throwing starting pitchers like Hunter Greene, Tarik Skubal, Paul Skenes, Shohei Ohtani, Bubba Chandler, Jack Leiter have emerged as high volume AND high velocity pitchers. What happens will happen as throwing volume and pitching velocity continue to rise in tandem? Will Tommy John surgery continue to run rampant, or will we learn how to be more durable? Will we see a reversion back to a league that values longevity more than ability? Will the current cohort of young starters be able to maintain their velocity throughout their career? 
+The transition to the velocity era has begun, but it is far from over. 
 
-The velocity era is here, but it isn't done.
+```{=html}
+<img src="assets/plots/info_velocity_era.png" />
+```
+
+### Appendix: AI Usage
+
+Claude Code was used to help generate the interactive plots and standardize a custom theme across all visualizations. Additionally, the formatting, location, and part of the design of boxes in the infographic were done with Claude assistance.
+
+All writing was done by hand. The customization, theme, and formatting were designed manually but implemented with Claude assistance for HTML, CSS files.
+
+All data gathering, processing, and EDA were done by hand. 
+
+### Appendix: Technical Description 
+
+Data for this project was gathered using the pybaseball Python library, which uses the public MLB statcast API to pull data. Statcast data is available from 2008 onwards, so pitchers who debuted before 2008 are not included in the dataset for most plots. A separate dataset includes pitchers who debuted before 2008 but pitched in 2008 or later, for use where appropriate.
+
+The public MLB stats API is used to fetch pitchers' debut years, retirement years, and birthdates. This data is fetched using the 'mlbam_id' from the statcast/pybaseball data, and then merged with the same dataset. All individual pitchers are processed into their own pitcher files, which break down their career by season, pitch type, and velocity. 
+
+Static plots are generated using matplotlib and interactive plots are rendered using the Vega-Lite JavaScript library (one of which is generated via Altair). The interactive 'bouncing ball' plot is generated using D3.js.
+
 
 [^1]: https://thesportjournal.org/article/an-examination-of-the-moneyball-theory-a-baseball-statistical-analysis/
+
 [^2]: https://sabr.org/journal/article/plummeting-batting-averages-are-due-to-far-more-than-infield-shifting-part-two-strikeouts/
 [^3]: https://blogs.fangraphs.com/dont-blame-hitters-for-all-the-strikeouts/
 [^4]: https://tht.fangraphs.com/you-shall-know-our-velocity/
@@ -113,6 +138,7 @@ The velocity era is here, but it isn't done.
 <!-- [^6]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4737976/#:~:text=study%20design%20variables.-,Conclusion,mph%20harder%20than%20matched%20controls. -->
 
 ```{=html}
+
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     vegaEmbed('#vis', 'assets/plots/linked_plot.json');
@@ -128,7 +154,6 @@ The velocity era is here, but it isn't done.
   });
 </script>
 ```
-
 
 <!-- ## Moneyball
 

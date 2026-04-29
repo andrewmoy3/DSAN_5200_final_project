@@ -1,6 +1,7 @@
 project.pdf
 data/
 raw_data/
+notepad/
 /.quarto/
 **/*.quarto_ipynb
 .codex
